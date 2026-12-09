@@ -1,8 +1,18 @@
 import { Routes, Route, Link } from "react-router-dom";
 
+import { AuthProvider } from "./context/AuthContext";
 import Navbar from "./component/Navbar";
 import Planner from "./component/Planner";
 import SignIn from "./component/SignIn";
+import SignUp from "./component/SignUp";
+import Dashboard from "./component/Dashboard";
+import AiAssistant from "./component/AiAssistant";
+import ProjectsPage from "./component/ProjectsPage";
+import ProjectDetailPage from "./component/ProjectDetailPage";
+import RecommendationsPage from "./component/RecommendationsPage";
+import RecommendationDetailPage from "./component/RecommendationDetailPage";
+import CostEstimatesPage from "./component/CostEstimatesPage";
+import ProtectedRoute from "./component/ProtectedRoute";
 
 import "./App.css";
 
@@ -406,7 +416,7 @@ function App() {
 
   return (
 
-    <>
+    <AuthProvider>
 
       <Navbar />
 
@@ -418,9 +428,74 @@ function App() {
 
         <Route path="/signin" element={<SignIn />} />
 
+        <Route path="/signup" element={<SignUp />} />
+
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/ai-assistant"
+          element={
+            <ProtectedRoute>
+              <AiAssistant />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/projects"
+          element={
+            <ProtectedRoute>
+              <ProjectsPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/projects/:projectId"
+          element={
+            <ProtectedRoute>
+              <ProjectDetailPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/recommendations"
+          element={
+            <ProtectedRoute>
+              <RecommendationsPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/recommendations/:recommendationId"
+          element={
+            <ProtectedRoute>
+              <RecommendationDetailPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/cost-estimates"
+          element={
+            <ProtectedRoute>
+              <CostEstimatesPage />
+            </ProtectedRoute>
+          }
+        />
+
       </Routes>
 
-    </>
+    </AuthProvider>
 
   );
 
